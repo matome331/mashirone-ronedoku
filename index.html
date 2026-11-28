@@ -574,14 +574,14 @@ const missed=new Set();
 let N=6, pz, ctx, colorOf, P, R=new Set(), fresh=new Set(), hist=[], hint=null, t0=0, timer=null, won=false, lives=3, drank=-1;
 // 吹き出しはましろね1人。text の後ろに tip（ルールの小ネタ）を小さく添えられる
 const TIPS={
-  start:'猫が来たエリアのサーモンは、数字を教えてくれるよ',
-  salmon:'数字は、まわり8マスの猫の数や',
+  start:'ましろねーずが来たエリアのサーモンは、数字を教えてくれるよ',
+  salmon:'数字は、まわり8マスのましろねーずの数だよ',
   paw:'肉球マスには、もう猫は置かれへんよ',
   cross:'置かれへんマスは×で印しとこ',
-  line:'たて・よこ・エリアに猫は1匹ずつや',
-  cafe:'カフェオレ1杯でヒント1回や',
-  heart:'ハートはまちがえた時だけ減るんよ',
-  zero:'0のまわり8マスは、全部×や'
+  line:'たて・よこ・エリアにましろねーずは1匹ずつだね',
+  cafe:'カフェオレ1杯でヒント1回だね',
+  heart:'ハートはまちがえた時に減るね',
+  zero:'0のまわり8マスは、全部×かも'
 };
 // 小ネタは場面に関係なくランダムに順番で出す。吹き出しは3行まで、入りきらない時は小ネタを省く
 const TIP_LIST=Object.values(TIPS);
@@ -729,7 +729,7 @@ function afterMove(){
   fresh.clear(); const got=reveal();
   render();
   if(got.length){ say('サーモンいただきま〜す♪'); SFX.play('bite',{delay:.09}); }
-  else if(!got.length&&lastPlaced&&!won) say('ええ感じ！');
+  else if(!got.length&&lastPlaced&&!won) say('いい感じ！');
   lastPlaced=false;
   let ok=true; for(let r=0;r<N;r++) if(P[r*N+pz.sol[r]]!==2) ok=false;
   if(ok&&P.filter(v=>v===2).length===N){
@@ -840,7 +840,7 @@ function miss(i){
 // ゲームオーバーの見出しとセリフは交互に出す（順番は開き直しても続く）
 const LOSE=[
   {title:'おしかった〜！',line:'ハートなくなってもうた…でも、ええ感じやったで〜'},
-  {title:'ひとやすみしよ〜',line:'ハートなくなってもうた…ちょっとひとやすみしよか〜'}
+  {title:'ひとやすみしよっか〜',line:'ハートなくなってもうた…ちょっとひとやすみしよか〜'}
 ];
 let loseCount=0;
 try{ loseCount=+localStorage.getItem('mimidoku-lose')||0; }catch(e){}
