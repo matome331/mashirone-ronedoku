@@ -796,8 +796,8 @@ function tapCell(e,mode){
   const b=e.target.closest('.cell'); if(!b||won)return; const i=+b.dataset.i;
   if(i===pz.given){ say('その子は最初からおる子や',{tip:false}); return; }
   if(b.dataset.s){ const k=pz.salmon[i];
-    if(R.has(i)) say(`まわり8マスに猫が${k}匹おるよ`,{tip:false});
-    else say('このエリアに猫が来たら、食べて数字が出るよ',{tip:false});
+    if(R.has(i)) say(`まわり8マスにましろねーずが${k}匹おるよ`,{tip:false});
+    else say('このエリアにましろねーずが来たら、食べて数字が出るよ',{tip:false});
     return; }
   if(P[i]===2){ say('その子はもう正しい場所におるよ〜',{tip:false}); return; }
   // 猫がいる行・列・エリアのマス（肉球マス）は押しても何も起きない
