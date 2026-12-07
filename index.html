@@ -168,18 +168,18 @@ details ul{margin:6px 0 2px;padding-left:1.2em;font-weight:700}
     <p class="rh">ルール</p>
     <ul>
       <li>たて・よこ・色のエリアそれぞれに<br>ましろねーずを1匹ずつ置く</li>
-      <li>サーモンのマスには置けない<br>数字はまわり8マスにいる猫の数</li>
-      <li>数字は、そのエリアに猫を置くと出てくる</li>
+      <li>サーモンのマスには置けない<br>数字はまわり8マスに入るましろねーずの数</li>
+      <li>数字は、そのエリアにましろねーずを置くと出てくる</li>
       <li>10問クリアでゴール</li>
     </ul>
     <p class="rh">操作</p>
     <ul>
-      <li>スマホ：タップで×、もう1回で猫<br>×は「もどす」で消す</li>
-      <li>PC：左クリックで猫、右クリックで×</li>
+      <li>スマホ：タップで×、もう1回でましろねーず<br>×は「もどす」で消す</li>
+      <li>PC：左クリックでましろねーず、右クリックで×</li>
     </ul>
     <p class="rh">ハートとカフェオレ</p>
     <ul>
-      <li>ハート：ちがう場所に猫を置くと1つ減る</li>
+      <li>ハート：ちがう場所にましろねーずを置くと1つ減る</li>
       <li>カフェオレ：1杯でヒント1回</li>
     </ul>
   </details>
@@ -690,9 +690,9 @@ function render(){
       else { b.innerHTML='<span class="salmon hidden">?</span>'; label+=' まだ食べてないサーモン'; }
       b.dataset.s='1';
     } else if(P[i]===2){
-      b.innerHTML=piece(); label+=' 猫';
+      b.innerHTML=piece(); label+=' ましろねーず';
       if(i===pz.given){ b.classList.add('given'); label+=' 最初から'; }
-    } else if(hint&&hint.i===i){ b.innerHTML=piece(); b.classList.add('ghost'); label+=' ここに猫を置く';
+    } else if(hint&&hint.i===i){ b.innerHTML=piece(); b.classList.add('ghost'); label+=' ここにましろねーずを置く';
     } else if(P[i]===1){ b.innerHTML='<span class="x">×</span>'; label+=' ×'; }
     else if(blk.has(i)){ b.innerHTML='<svg class="paw"><use href="#paw"/></svg>'; label+=' 置けない'; }
     if(hint&&hint.i===i) b.classList.add('hint');
