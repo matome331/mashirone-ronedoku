@@ -771,9 +771,9 @@ async function makeResultImage(timeText){
     g.fillStyle=v('--bg'); g.fillRect(0,0,W,H);
     g.fillStyle='#ffffff'; roundRect(g,150,40,900,595,48); g.fill();
     const ld=u=>new Promise(r=>{ const im=new Image(); im.onload=()=>r(im); im.onerror=()=>r(null); im.src=u; });
-    const [pc,mm]=await Promise.all([ld(PIECE_X),ld(FACE_TONGUE)]);
-    if(pc){ g.drawImage(pc,W/2-140-60,80,120,120); g.drawImage(pc,W/2+140-60,80,120,120); }
-    if(mm) g.drawImage(mm,W/2-60,80,120,120);
+    const ims=await Promise.all(resFaces.map(ld));
+    [-140,0,140].forEach((dx,k)=>{ if(ims[k]) g.drawImage(ims[k],W/2+dx-60,80,120,120); });
+    
     g.textAlign='center'; g.textBaseline='alphabetic';
     g.fillStyle=v('--ink'); g.font='900 64px '+F; g.fillText('10問クリア！',W/2,272);
     g.fillStyle=v('--muted'); g.font='700 28px '+F; g.fillText('合計タイム',W/2,336);
@@ -785,9 +785,12 @@ async function makeResultImage(timeText){
   }catch(e){ resultFile=null; }
 }
 // 10問クリアのリザルト
+let resFaces=[PIECE_X,FACE_TONGUE,PIECE_X];
 function showResult(){
   const s=runSec;
-  say('すごい！10問ぜんぶクリアだね〜♪',{tip:false,face:'clear',img:FACE_TONGUE});
+  resFaces=[0,1,2].map(()=>Math.random()<.5?PIECE_X:FACE_TONGUE);
+  ['resL','resMimi','resR'].forEach((id,k)=>{ $(id).src=resFaces[k]; });
+  say('すごい！10問ぜんぶクリアだね〜♪',{tip:false,face:'clear',img:resFaces[1]});
   $('resultTime').textContent=`${(s/60)|0}:${String(s%60).padStart(2,'0')}`;
   makeResultImage($('resultTime').textContent);
   phrases($('resultMsg'),[`ハートのこり${hearts} ／`,`カフェオレのこり${lives}杯`]);
