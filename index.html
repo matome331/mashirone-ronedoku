@@ -93,7 +93,7 @@ details ul{margin:6px 0 2px;padding-left:1.2em;font-weight:700}
 .bigtime{font-weight:900;font-size:2.6rem;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--salmon)}
 .bigtime small{display:block;font-size:.78rem;font-weight:700;color:var(--muted);letter-spacing:.08em;margin-bottom:2px}
 .win .pair{display:flex;justify-content:center;gap:6px}
-.win .pair svg{width:56px;height:56px} .win .pair.trio{align-items:center;gap:2px} .win .pair .clear-face{width:76px;height:76px;-webkit-user-drag:none;user-select:none} .win .pair .side{width:62px;height:62px;transform:translateY(9px);-webkit-user-drag:none;user-select:none} .win .pair .mimi-lose{width:96px;height:96px;-webkit-user-drag:none;user-select:none}
+.win .pair svg{width:56px;height:56px} .win .pair.trio{align-items:center;gap:6px} .win .pair .clear-face{width:76px;height:76px;-webkit-user-drag:none;user-select:none} .win .pair .side{width:72px;height:72px;-webkit-user-drag:none;user-select:none} .win .pair .mimi-lose{width:96px;height:96px;-webkit-user-drag:none;user-select:none}
 .win button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:11px;background:var(--salmon);color:var(--salmon-ink);cursor:pointer}
 .cups{display:flex;gap:3px;align-items:center}
 .lifebar{display:flex;gap:12px;align-items:center}
@@ -194,7 +194,7 @@ details ul{margin:6px 0 2px;padding-left:1.2em;font-weight:700}
 
 <div class="win" id="result" hidden>
   <div class="card">
-    <div class="pair trio"><img class="side" id="resL" alt=""><img class="mimi-lose" id="resMimi" alt=""><img class="side" id="resR" alt=""></div>
+    <div class="pair trio"><img class="side" id="resL" alt=""><img class="side" id="resMimi" alt=""><img class="side" id="resR" alt=""></div>
     <h2>10問クリア！</h2>
     <div class="bigtime"><small>合計タイム</small><span id="resultTime"></span></div>
     <div id="resultMsg" class="msg"></div>
@@ -770,8 +770,8 @@ async function makeResultImage(timeText){
     g.fillStyle='#ffffff'; roundRect(g,150,40,900,595,48); g.fill();
     const ld=u=>new Promise(r=>{ const im=new Image(); im.onload=()=>r(im); im.onerror=()=>r(null); im.src=u; });
     const [pc,mm]=await Promise.all([ld(PIECE_X),ld(AVA_CLEAR)]);
-    if(pc){ g.drawImage(pc,W/2-170-50,110,100,100); g.drawImage(pc,W/2+170-50,110,100,100); }
-    if(mm) g.drawImage(mm,W/2-72,62,144,144);
+    if(pc){ g.drawImage(pc,W/2-140-60,80,120,120); g.drawImage(pc,W/2+140-60,80,120,120); }
+    if(mm) g.drawImage(mm,W/2-60,80,120,120);
     g.textAlign='center'; g.textBaseline='alphabetic';
     g.fillStyle=v('--ink'); g.font='900 64px '+F; g.fillText('10問クリア！',W/2,272);
     g.fillStyle=v('--muted'); g.font='700 28px '+F; g.fillText('合計タイム',W/2,336);
