@@ -735,7 +735,7 @@ function afterMove(){
   if(ok&&P.filter(v=>v===2).length===N){
     won=true; clearInterval(timer); SFX.finish('clear','jclear',.12); if(!replay) record(perf()); cleared++; runSec+=Math.round((Date.now()-t0)/1000); saveRun();
     if(cleared>=GOAL){ showResult(); return; }
-    say('できた〜！サーモン、みんなでわけわけしよっか♪',{tip:false,face:'clear'}); phrases($('winMsg'),[`タイム ${$('stTime').textContent} ／`,`${N}×${N} ／`,`${cleared}/${GOAL}問クリア ／`,`ハートのこり${hearts}`]); $('win').hidden=false; $('bNext').focus();
+    say('できた〜！サーモン、みんなで分けっこしよっか♪',{tip:false,face:'clear'}); phrases($('winMsg'),[`タイム ${$('stTime').textContent} ／`,`${N}×${N} ／`,`${cleared}/${GOAL}問クリア ／`,`ハートのこり${hearts}`]); $('win').hidden=false; $('bNext').focus();
   }
 }
 
