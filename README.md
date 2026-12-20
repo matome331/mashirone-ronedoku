@@ -12,3 +12,7 @@
 ## 効果音
 
 - Kenney の素材（CC0）、jsfxr で作った音、自作の合成音を使っています
+
+## フォント
+
+- Zen Maru Gothic（SIL Open Font License 1.1、https://github.com/googlefonts/zen-marugothic ）の、使う文字だけを中に入れています
